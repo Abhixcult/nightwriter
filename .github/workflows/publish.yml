@@ -1,0 +1,47 @@
+name: Publish Nightwriter
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-nightwriter
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download the Nightwriter site bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-delay 8 --max-time 120 "https://tmpfiles.org/dl/1798102524.282a6e274b80ba1b/wAAImkRNUjz7/nw-site.tar.gz" -o /tmp/nw-site.tar.gz
+          tar -tzf /tmp/nw-site.tar.gz | head -20
+      - name: Unpack into the repository
+        run: |
+          set -euo pipefail
+          tar -xzf /tmp/nw-site.tar.gz -C .
+          ls -la
+          ls -la assets/fonts | head
+      - name: Commit the site files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Publish Nightwriter site files"
+            git push
+          fi
