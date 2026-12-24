@@ -176,7 +176,7 @@
       id: seed.id || ('doc-' + now.toString(36) + '-' + Math.random().toString(36).slice(2, 7)),
       fileNo: fileNoLabel(fileNo),
       title: typeof seed.title === 'string' ? seed.title.slice(0, 90) : '',
-      text: typeof seed.text === 'string' ? seed.text.slice(0, 20000) : '',
+      text: typeof seed.text === 'string' ? seed.text.slice(0, 2000000) : '',
       strokes: migrateStrokes(seed.strokes),
       status: seed.status === 'filed' ? 'filed' : 'draft',
       completedAt: Number(seed.completedAt) || 0,
@@ -236,7 +236,7 @@
   }
 
   if (loadSaved && loadSaved.v === 2 && Array.isArray(loadSaved.docs)) {
-    documents = loadSaved.docs.map(sanitizeDoc).filter(Boolean).slice(-200);
+    documents = loadSaved.docs.map(sanitizeDoc).filter(Boolean);
     applyDeskPrefs(loadSaved);
     state.fileCounter = Math.max(Number(loadSaved.fileCounter) || 0, ...documents.map(d => fileNoNum(d.fileNo)));
   } else if (loadLegacy && typeof loadLegacy === 'object') {
@@ -2044,7 +2044,7 @@
     if (!remote || typeof remote !== 'object' || !Array.isArray(remote.docs)) return false;
     let changed = false;
     const byId = new Map(documents.map(d => [d.id, d]));
-    remote.docs.map(sanitizeDoc).filter(Boolean).slice(-200).forEach(rd => {
+    remote.docs.map(sanitizeDoc).filter(Boolean).forEach(rd => {
       const local = byId.get(rd.id);
       if (!local) {
         documents.push(rd);

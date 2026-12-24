@@ -1,0 +1,101 @@
+/* Remove page stock, page counts and the desk calendar */
+#paperStock, #paperStockNote, #calendar, #archiveCount { display: none !important; }
+
+/* Antique parchment page */
+.paper, .print-sheet {
+  --parchment:
+    radial-gradient(ellipse at 12% 18%, rgba(120, 72, 28, .22), transparent 30%),
+    radial-gradient(ellipse at 88% 78%, rgba(110, 62, 22, .26), transparent 34%),
+    radial-gradient(ellipse at 70% 12%, rgba(140, 90, 40, .14), transparent 22%),
+    repeating-linear-gradient(0deg, rgba(90, 55, 20, .045) 0 1px, transparent 1px 4px),
+    linear-gradient(160deg, #e3cb9c, #d6b67f 55%, #c49d64);
+}
+.paper {
+  background: var(--parchment);
+  box-shadow: inset 0 0 46px rgba(100, 55, 15, .5), inset 0 0 0 9px rgba(122, 80, 36, .12), inset 0 0 0 10px rgba(90, 52, 20, .45), 0 18px 32px rgba(0, 0, 0, .45);
+}
+#paperText { color: #2e1c0d; caret-color: #2e1c0d; }
+
+/* Small brass carriage light on a thin rail, lighting only the live word */
+.paper-beam {
+  width: var(--bw, 56px);
+  height: 46px;
+  background: linear-gradient(0deg, rgba(255, 244, 205, .95), rgba(255, 232, 170, .45) 55%, rgba(255, 225, 160, 0));
+  clip-path: polygon(42% 100%, 58% 100%, 100% 0, 0 0);
+  filter: blur(1.5px);
+}
+.guide-line { height: 1.5px; background: rgba(58, 34, 14, .75); box-shadow: none; }
+.guide-spot {
+  width: 24px;
+  height: 9px;
+  margin: -5px 0 0 -12px;
+  background: linear-gradient(180deg, #f6dc9c, #b98a42 55%, #6e4a1c);
+  border: 1px solid #5a3a14;
+  box-shadow: 0 0 6px 2px rgba(255, 226, 160, .75);
+}
+.guide-spot::before { display: none; }
+
+/* Editable headings */
+[data-edit] { pointer-events: auto; user-select: text; cursor: text; outline: none; }
+[data-edit]:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
+[data-edit]:focus { background: rgba(255, 236, 190, .28); border-radius: 3px; }
+
+/* Printout and Save as PDF match the typed page */
+@media print {
+  @page { margin: 0; }
+  .print-sheet, .print-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-sheet {
+    min-height: 100vh;
+    padding: 18mm;
+    color: #2e1c0d;
+    background: var(--parchment);
+    box-shadow: inset 0 0 60px rgba(100, 55, 15, .5);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .print-head { color: #2e1c0d; border-bottom: 3px double #5a3414; }
+  .print-sketch { border-color: #7a5024; }
+}
+
+/* v2: type only */
+.mode-switch, #inkwell, #radio { display: none !important; }
+/* Even room light, no cone or haze */
+.lamp-glow, .motes, .wall-glow, .lamp-hint-dot { display: none !important; }
+.world:not(.lamps-off) .scene { filter: brightness(1.18) saturate(1.05); }
+.world.lamps-off .scene { filter: brightness(.42) saturate(.6); }
+.vignette { opacity: .45; }
+/* Lantern */
+.lamp > svg { width: 100%; height: 100%; overflow: visible; }
+.lamp .silk { fill: #7d1f1a; transition: fill .4s; }
+.world:not(.lamps-off) .lamp .silk { fill: #e0452b; }
+/* Cotton typewriter sheet */
+.paper, .print-sheet {
+  --parchment:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .34 0 0 0 0 .25 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, #f2ede2, #e8e0d0 60%, #ddd3bf);
+}
+.paper { box-shadow: inset 0 0 22px rgba(120, 100, 70, .22); clip-path: polygon(.3% 1%, 8% 0, 19% .7%, 33% 0, 47% .6%, 61% 0, 76% .8%, 90% .1%, 99.6% 1%, 99% 17%, 100% 34%, 99.2% 52%, 100% 71%, 99.3% 88%, 100% 100%, 0 100%, .7% 83%, 0 66%, .8% 49%, 0 30%, .6% 15%); }
+.ph-seal, .ph-dept, .ph-sub, .ph-rules, .ph-state, .paper-foot, .paper::after { display: none !important; }
+.paper-head { height: auto; top: 30px; opacity: .65; }
+#paperText, .print-body { font-family: var(--font-elite) !important; color: #1d1916; text-shadow: 0 0 .6px rgba(29, 25, 22, .7); }
+#paperText { padding-top: 96px; }
+.paper-placeholder { top: 120px; }
+/* Radio */
+.deck-radio { position: absolute; left: 1116px; top: 574px; z-index: 60; width: 250px; padding: 14px; border-radius: 70px 70px 14px 14px; background: linear-gradient(160deg, #8a5430, #4a2a17 55%, #2a160b); border: 2px solid #c9a15a; box-shadow: 0 18px 28px rgba(0,0,0,.55); text-align: center; color: #f3e3c0; font: 700 9px var(--font-ui); letter-spacing: .12em; }
+.deck-radio .grille { height: 44px; margin: 0 34px 8px; border-radius: 40px 40px 8px 8px; background: repeating-linear-gradient(90deg, #c9a15a 0 2px, #2a160b 2px 8px); }
+.deck-radio output { display: block; padding: 7px; border-radius: 6px; background: #f3dfae; color: #2a1c0e; font: 16px var(--font-elite); box-shadow: inset 0 2px 8px rgba(90,50,10,.5); }
+.deck-radio .knobs { display: flex; justify-content: space-between; margin-top: 10px; }
+.deck-radio .knob2 { width: 46px; height: 46px; margin: 0 auto 5px; border-radius: 50%; border: 3px solid #c9a15a; background: linear-gradient(#f1d18f, #1a0f08 12%, #3a2414) ; background: radial-gradient(circle, #5a3a22, #150c06); transform: rotate(var(--a, 0deg)); transition: transform .25s; position: relative; }
+.deck-radio .knob2::after { content: ''; position: absolute; left: 50%; top: 3px; width: 3px; height: 13px; margin-left: -1.5px; background: #ffe2a4; }
+.deck-radio button { width: 34px; height: 24px; margin: 0 2px; border: 1px solid #c9a15a; border-radius: 5px; background: #2a160b; color: #f3e3c0; cursor: pointer; }
+
+/* v3: topic title, page number, text editing */
+.ph-file, .ph-leader { display: none !important; }
+.paper-head { top: 22px; opacity: 1; }
+.paper-head .ph-meta { justify-content: space-between; align-items: center; gap: 14px; opacity: .8; }
+#topic { flex: 1; min-width: 0; order: -1; pointer-events: auto; background: transparent; border: 0; border-bottom: 1px dashed rgba(29,25,22,.4); outline: 0; font: 17px var(--font-elite); color: #1d1916; }
+#pageNo { white-space: nowrap; }
+.paper-head .ph-date { order: 2; }
+body.editing [data-label] { outline: 1px dashed #f1d08b; cursor: text; pointer-events: auto; }
+.dock-btn, .tb-round, .tb-export, .deck-radio button { transition: transform .15s, filter .15s; }
+.dock-btn:hover, .tb-export:hover, .deck-radio button:hover { transform: translateY(-2px); filter: brightness(1.12); }
