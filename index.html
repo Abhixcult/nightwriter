@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nightwriter — a classical typewriter desk for writers. Type, sketch, archive your documents, export PDFs and sync with Google.">
+  <meta name="theme-color" content="#140f0b">
+  <title>Nightwriter — The Writer's Desk</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231810'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23c9a15a' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='32' font-weight='700' fill='%23e9c986'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <div class="world" id="world">
+
+      <!-- ============ SCENE ============ -->
+      <div class="scene" id="scene">
+
+        <!-- Wall -->
+        <div class="wall" aria-hidden="true">
+          <div class="wall-glow"></div>
+          <div class="wall-panels"></div>
+          <div class="wall-rail"></div>
+        </div>
+
+        <!-- Desk -->
+        <div class="desk" aria-hidden="true">
+          <div class="desk-edge"></div>
+          <div class="desk-pad"></div>
+        </div>
+
+        <!-- Framed quote -->
+        <button type="button" class="frame" id="frameBtn" data-tip="Click for another line" aria-label="Framed writing quote. Click for another quote.">
+          <span class="frame-mat">
+            <span class="frame-pin"></span>
+            <span class="quote" id="quoteText"></span>
+            <span class="quote-author" id="quoteAuthor"></span>
+          </span>
+          <span class="quote-dots" id="quoteDots" aria-hidden="true"></span>
+        </button>
+
+        <!-- Wall clock -->
+        <div class="clock" id="clock" role="img" aria-label="Wall clock showing your local time">
+          <div class="clock-face" id="clockFace">
+            <span class="clock-brand">NIGHTWRITER</span>
+            <span class="clock-num n12">XII</span>
+            <span class="clock-num n3">III</span>
+            <span class="clock-num n6">VI</span>
+            <span class="clock-num n9">IX</span>
+            <span class="clock-ticks" id="clockTicks"></span>
+            <span class="hand hour" id="hourHand"></span>
+            <span class="hand minute" id="minHand"></span>
+            <span class="hand second" id="secHand"></span>
+            <span class="clock-pin"></span>
+          </div>
+        </div>
+
+        <!-- Lamp -->
+        <button type="button" class="lamp" id="lamp" data-tip="Lamp · click to turn the light on" aria-label="Desk lamp is off. Click to turn the light on." aria-pressed="false">
+          <span class="lamp-shade"><span class="lamp-shine"></span><span class="lamp-mouth"></span></span>
+          <span class="lamp-collar"></span>
+          <span class="lamp-stem"></span>
+          <span class="lamp-base"></span>
+          <span class="lamp-chain"><i></i></span>
+        </button>
+
+        <!-- Dust in the lamplight -->
+        <div class="motes" id="motes" aria-hidden="true">
+          <i style="--x:150px;--y:330px;--d:11s;--dl:0s"></i>
+          <i style="--x:228px;--y:372px;--d:14s;--dl:-4s"></i>
+          <i style="--x:282px;--y:304px;--d:12s;--dl:-7s"></i>
+          <i style="--x:340px;--y:346px;--d:16s;--dl:-2s"></i>
+          <i style="--x:392px;--y:292px;--d:13s;--dl:-9s"></i>
+          <i style="--x:196px;--y:424px;--d:17s;--dl:-6s"></i>
+          <i style="--x:122px;--y:286px;--d:15s;--dl:-11s"></i>
+          <i style="--x:318px;--y:266px;--d:12s;--dl:-5s"></i>
+        </div>
+
+        <!-- Globe -->
+        <div class="globe" id="globe" data-tip="Drag to spin · double-click to pause" role="slider" tabindex="0" aria-label="Rotating globe. Drag or use arrow keys to spin. Press Enter to pause or resume." aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
+          <span class="globe-arc"></span>
+          <span class="globe-sphere">
+            <span class="globe-map" id="globeMap">
+              <span class="globe-strip">
+                <svg viewBox="0 0 360 360" aria-hidden="true">
+                  <g transform="scale(1 2)">
+                    <path d="M14 34 C20 24 34 19 48 15 C62 9 84 11 100 15 C112 19 119 29 112 37 C106 43 110 49 118 53 C123 59 113 62 106 60 C100 64 105 74 99 80 C95 88 102 93 106 98 C101 103 94 95 92 88 C86 84 84 76 88 70 C80 70 74 64 68 62 C60 58 54 62 48 60 C40 64 31 62 26 54 C20 50 21 42 14 34 Z"/>
+                    <path d="M118 13 C126 7 143 8 148 18 C151 28 139 37 128 34 C120 30 115 22 118 13 Z"/>
+                    <path d="M100 92 C108 88 118 90 126 95 C135 103 141 115 137 125 C131 136 125 140 121 150 C117 160 113 169 108 164 C104 154 102 142 100 132 C96 120 94 106 100 96 Z"/>
+                    <path d="M172 48 C176 38 188 34 198 34 C206 32 214 34 214 42 C212 48 206 50 204 56 C200 62 190 64 184 60 C178 58 170 54 172 48 Z"/>
+                    <path d="M190 36 C188 26 192 14 200 10 C208 10 212 20 208 30 C204 38 198 42 190 36 Z"/>
+                    <path d="M174 38 C178 35 181 41 178 46 C174 46 172 42 174 38 Z"/>
+                    <path d="M172 72 C182 66 198 64 210 68 C218 70 225 74 224 82 C228 88 229 96 233 102 C228 108 222 106 218 112 C214 122 212 136 206 148 C202 154 198 146 196 138 C192 128 190 118 182 112 C174 104 168 96 168 86 C166 80 168 76 172 72 Z"/>
+                    <path d="M226 118 C230 118 231 127 227 131 C223 128 223 121 226 118 Z"/>
+                    <path d="M212 60 C214 46 224 34 238 28 C248 20 262 18 276 20 C292 18 306 24 314 32 C322 38 318 48 308 50 C300 54 302 62 296 66 C288 68 282 62 278 68 C284 76 288 86 282 96 C276 98 270 90 266 84 C260 92 254 104 248 100 C244 94 250 84 244 78 C238 76 238 68 232 68 C224 70 214 68 212 60 Z"/>
+                    <path d="M294 82 C302 84 306 94 302 104 C298 110 292 104 292 96 C290 90 290 85 294 82 Z"/>
+                    <path d="M289 112 C294 110 300 112 300 116 C296 119 290 117 289 112 Z M303 114 C308 112 313 114 312 118 C308 120 303 118 303 114 Z M317 113 C321 112 324 115 322 118 C319 119 316 117 317 113 Z"/>
+                    <path d="M318 44 C323 42 326 48 324 54 C321 57 317 52 318 44 Z M326 58 C330 58 331 64 328 67 C325 65 324 61 326 58 Z"/>
+                    <path d="M296 122 C306 116 322 118 332 124 C338 132 334 144 324 148 C312 150 300 146 292 138 C288 132 290 126 296 122 Z"/>
+                    <path d="M339 147 C344 143 348 149 345 155 C341 159 337 153 339 147 Z"/>
+                    <path d="M12 173 C70 166 130 168 180 170 C240 168 300 166 350 173 L350 181 L12 181 Z"/>
+                  </g>
+                </svg>
+              </span>
+              <span class="globe-strip">
+                <svg viewBox="0 0 360 360" aria-hidden="true">
+                  <g transform="scale(1 2)">
+                    <path d="M14 34 C20 24 34 19 48 15 C62 9 84 11 100 15 C112 19 119 29 112 37 C106 43 110 49 118 53 C123 59 113 62 106 60 C100 64 105 74 99 80 C95 88 102 93 106 98 C101 103 94 95 92 88 C86 84 84 76 88 70 C80 70 74 64 68 62 C60 58 54 62 48 60 C40 64 31 62 26 54 C20 50 21 42 14 34 Z"/>
+                    <path d="M118 13 C126 7 143 8 148 18 C151 28 139 37 128 34 C120 30 115 22 118 13 Z"/>
+                    <path d="M100 92 C108 88 118 90 126 95 C135 103 141 115 137 125 C131 136 125 140 121 150 C117 160 113 169 108 164 C104 154 102 142 100 132 C96 120 94 106 100 96 Z"/>
+                    <path d="M172 48 C176 38 188 34 198 34 C206 32 214 34 214 42 C212 48 206 50 204 56 C200 62 190 64 184 60 C178 58 170 54 172 48 Z"/>
+                    <path d="M190 36 C188 26 192 14 200 10 C208 10 212 20 208 30 C204 38 198 42 190 36 Z"/>
+                    <path d="M174 38 C178 35 181 41 178 46 C174 46 172 42 174 38 Z"/>
+                    <path d="M172 72 C182 66 198 64 210 68 C218 70 225 74 224 82 C228 88 229 96 233 102 C228 108 222 106 218 112 C214 122 212 136 206 148 C202 154 198 146 196 138 C192 128 190 118 182 112 C174 104 168 96 168 86 C166 80 168 76 172 72 Z"/>
+                    <path d="M226 118 C230 118 231 127 227 131 C223 128 223 121 226 118 Z"/>
+                    <path d="M212 60 C214 46 224 34 238 28 C248 20 262 18 276 20 C292 18 306 24 314 32 C322 38 318 48 308 50 C300 54 302 62 296 66 C288 68 282 62 278 68 C284 76 288 86 282 96 C276 98 270 90 266 84 C260 92 254 104 248 100 C244 94 250 84 244 78 C238 76 238 68 232 68 C224 70 214 68 212 60 Z"/>
+                    <path d="M294 82 C302 84 306 94 302 104 C298 110 292 104 292 96 C290 90 290 85 294 82 Z"/>
+                    <path d="M289 112 C294 110 300 112 300 116 C296 119 290 117 289 112 Z M303 114 C308 112 313 114 312 118 C308 120 303 118 303 114 Z M317 113 C321 112 324 115 322 118 C319 119 316 117 317 113 Z"/>
+                    <path d="M318 44 C323 42 326 48 324 54 C321 57 317 52 318 44 Z M326 58 C330 58 331 64 328 67 C325 65 324 61 326 58 Z"/>
+                    <path d="M296 122 C306 116 322 118 332 124 C338 132 334 144 324 148 C312 150 300 146 292 138 C288 132 290 126 296 122 Z"/>
+                    <path d="M339 147 C344 143 348 149 345 155 C341 159 337 153 339 147 Z"/>
+                    <path d="M12 173 C70 166 130 168 180 170 C240 168 300 166 350 173 L350 181 L12 181 Z"/>
+                  </g>
+                </svg>
+              </span>
+            </span>
+            <span class="globe-gloss"></span>
+          </span>
+          <span class="globe-stem"></span>
+          <span class="globe-base"></span>
+          <span class="globe-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+
+        <!-- ============ TYPEWRITER ============ -->
+        <div class="tw" id="typewriter">
+          <div class="carriage" id="carriage">
+            <div class="paper" id="paper">
+              <div class="paper-head" id="paperHead" aria-hidden="true">
+                <span class="ph-seal">N</span>
+                <span class="ph-dept">Department of Records</span>
+                <span class="ph-sub">Room 14, Lower Basement</span>
+                <span class="ph-rules"></span>
+                <div class="ph-meta">
+                  <span class="ph-file">File No. <b id="paperFileNo">0001</b></span>
+                  <span class="ph-state" id="paperState" data-state="draft">Draft</span>
+                  <i class="ph-leader"></i>
+                  <span class="ph-date">Date <b id="paperDate">24 Dec 2026</b></span>
+                </div>
+              </div>
+
+              <div class="paper-placeholder" id="paperPlaceholder">
+                <em>The page is listening.</em>
+                <span>Start typing on your keyboard, or use the keys below.</span>
+              </div>
+
+              <div class="paper-beam" id="paperBeam" aria-hidden="true"></div>
+
+              <textarea id="paperText" aria-label="Typewriter page" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="soft"></textarea>
+
+              <div class="sketch-layer" id="sketchLayer">
+                <div class="sketch-bar" role="toolbar" aria-label="Sketch tools">
+                  <button type="button" class="sk-btn active" data-tool="pen" title="Ink pen" aria-label="Ink pen" aria-pressed="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3l5 8-3.2 7.2L12 21l-1.8-2.8L7 11l5-8zM12 3v9M10.2 18.2L12 15l1.8 3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="sk-btn" data-tool="pencil" title="Pencil" aria-label="Pencil" aria-pressed="false">
+                    <svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.2L16.8 4.2a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8L8.2 18.8 4 20zM15 6l3 3M5.2 15.8l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="sk-btn" data-tool="eraser" title="Eraser" aria-label="Eraser" aria-pressed="false">
+                    <svg viewBox="0 0 24 24"><path d="M8.5 19H20M4.6 15.4l8.8-8.8a1.6 1.6 0 0 1 2.3 0l3.7 3.7a1.6 1.6 0 0 1 0 2.3L13 19H8.2l-3.6-3.6zM9.5 10.5l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <span class="sk-div"></span>
+                  <button type="button" class="sk-color active" data-color="#2b2622" style="--c:#2b2622" title="Ink black" aria-label="Ink black" aria-pressed="true"></button>
+                  <button type="button" class="sk-color" data-color="#7a4a2a" style="--c:#7a4a2a" title="Sepia" aria-label="Sepia" aria-pressed="false"></button>
+                  <button type="button" class="sk-color" data-color="#235243" style="--c:#235243" title="Forest green" aria-label="Forest green" aria-pressed="false"></button>
+                  <button type="button" class="sk-color" data-color="#9b2f2f" style="--c:#9b2f2f" title="Crimson" aria-label="Crimson" aria-pressed="false"></button>
+                  <button type="button" class="sk-color" data-color="#2f4f7a" style="--c:#2f4f7a" title="Ink blue" aria-label="Ink blue" aria-pressed="false"></button>
+                  <span class="sk-div"></span>
+                  <button type="button" class="sk-btn sk-size" id="skSize" title="Brush size: Medium" aria-label="Brush size: Medium">
+                    <span class="size-dot"></span>
+                  </button>
+                  <button type="button" class="sk-btn" id="skUndo" title="Undo last stroke" aria-label="Undo last stroke">
+                    <svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4.5 12H14a5 5 0 0 1 5 5v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="sk-btn" id="skClear" title="Clear page (undo can bring it back)" aria-label="Clear sketch page">
+                    <svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7M10 10.5v5.5M14 10.5v5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+                <canvas id="sketchCanvas" width="1280" height="860" aria-label="Sketch page"></canvas>
+                <div class="sketch-hint" id="sketchHint">Draw here with your mouse, finger, or pen.</div>
+              </div>
+
+              <div class="type-guide" id="typeGuide" aria-hidden="true">
+                <span class="guide-line"></span>
+                <span class="guide-spot"></span>
+              </div>
+
+              <div class="paper-foot" id="paperFoot">
+                <span class="pf-state" id="paperStateNote" data-state="draft">Draft · not yet filed</span>
+                <span class="pf-stock" id="paperStockNote">Blank stock · 23 sheets left</span>
+              </div>
+
+              <div class="paper-grain" aria-hidden="true"></div>
+            </div>
+
+            <div class="platen-assembly">
+              <span class="platen-end left"></span>
+              <span class="platen"></span>
+              <span class="platen-end right"></span>
+              <span class="knob left"></span>
+              <span class="knob right"></span>
+              <span class="paper-bail"><i></i><i></i></span>
+              <button type="button" class="return-lever" id="returnLever" title="Return carriage (Enter)" aria-label="Return carriage"><span class="lever-rod"></span><span class="lever-ball"></span></button>
+            </div>
+          </div>
+
+          <div class="tw-body">
+            <div class="tw-deck" aria-hidden="true">
+              <div class="ribbon-line left"></div>
+              <div class="ribbon-line right"></div>
+              <div class="typebasket" id="typebasket"></div>
+              <div class="spool left"><span></span></div>
+              <div class="spool right"><span></span></div>
+            </div>
+            <div class="margin-scale" aria-hidden="true"></div>
+            <div class="keyboard" id="keyboard" aria-label="Typewriter keys"></div>
+
+            <div class="counter left" aria-hidden="true">
+              <span class="counter-label">WORDS</span>
+              <span class="counter-value" id="wordCount">0000</span>
+            </div>
+            <div class="counter right" aria-hidden="true">
+              <span class="counter-label">LETTERS</span>
+              <span class="counter-value" id="charCount">0000</span>
+            </div>
+            <div class="tw-wing-text left" aria-hidden="true">SERIES 5 · STANDARD</div>
+            <div class="tw-wing-text right" aria-hidden="true">PAT. 1928 · MADE TO LAST</div>
+
+            <div class="tw-lip" aria-hidden="true">
+              <span class="tw-lip-orn left"></span>
+              <span class="tw-brand">NIGHTWRITER</span>
+              <span class="tw-lip-orn right"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Journal -->
+        <button type="button" class="journal" id="journal" data-tip="Field Notes · click to open" aria-label="Field Notes journal. Click to open it.">
+          <span class="journal-pages"></span>
+          <span class="journal-cover">
+            <span class="journal-stitch"></span>
+            <span class="journal-name">FIELD<br>NOTES</span>
+            <span class="journal-stamp">N</span>
+          </span>
+          <span class="journal-band"></span>
+          <span class="journal-pencil"></span>
+        </button>
+
+        <!-- Inkwell -->
+        <button type="button" class="inkwell" id="inkwell" data-tip="Sketch page · click to open" aria-label="Ink bottle and pen. Click to open the sketch page.">
+          <span class="ink-pen"></span>
+          <span class="ink-neck"></span>
+          <span class="ink-cap"></span>
+          <span class="ink-glass"><span class="ink-liquid"></span><span class="ink-label">INDIA<br>INK</span><span class="ink-shine"></span></span>
+        </button>
+
+        <!-- Blank sheet stock -->
+        <button type="button" class="stock" id="paperStock" data-tip="Blank stock · click to refill" aria-label="Blank paper stock. 23 blank sheets left. Click to refill.">
+          <span class="stock-pile" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="stock-tag" aria-hidden="true">
+            <span class="stock-kicker">Blank stock</span>
+            <span class="stock-count"><b id="stockCount">23</b> <em id="stockUnit">sheets</em></span>
+          </span>
+        </button>
+
+        <!-- Radio -->
+        <button type="button" class="radio" id="radio" data-tip="Radio · click to change station" aria-label="Vintage radio. Click to change the ambient station.">
+          <span class="radio-cabinet">
+            <span class="radio-top"></span>
+            <span class="radio-grille"><i></i></span>
+            <span class="radio-panel">
+              <span class="radio-dial"><span class="radio-station" id="radioStation">OFF</span><span class="radio-ticks"></span><span class="radio-needle" id="radioNeedle"></span></span>
+              <span class="radio-knob" id="radioKnob"><i></i></span>
+              <span class="radio-brand">NIGHTWRITER</span>
+            </span>
+            <span class="radio-feet"></span>
+          </span>
+        </button>
+
+        <!-- Calendar -->
+        <div class="calendar" id="calendar" role="group" aria-label="Today's date">
+          <span class="cal-rings" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="cal-card">
+            <span class="cal-month" id="calMonth">DECEMBER</span>
+            <span class="cal-day" id="calDay">24</span>
+            <span class="cal-weekday" id="calWeekday">THURSDAY</span>
+            <span class="cal-year" id="calYear">2026</span>
+          </span>
+          <span class="cal-stand" aria-hidden="true"></span>
+        </div>
+
+        <!-- Lamp light wash + scene vignette -->
+        <div class="lamp-glow" id="lampGlow" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+      </div><!-- /scene -->
+
+      <!-- Lamp prompt (shown while the desk is dark) -->
+      <button type="button" class="lamp-hint" id="lampHint" aria-label="Turn the desk lamp on">
+        <span class="lamp-hint-dot" aria-hidden="true"></span>
+        <span>Tap the lamp to turn the light on</span>
+      </button>
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="top-left">
+          <div class="mode-switch" role="tablist" aria-label="Page mode">
+            <button type="button" class="mode-btn active" id="modeType" role="tab" aria-selected="true" data-mode="type">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v3H5zM8 9v9M16 9v9M12 12v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Type</span>
+            </button>
+            <button type="button" class="mode-btn" id="modeSketch" role="tab" aria-selected="false" data-mode="sketch">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.2L16.8 4.2a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8L8.2 18.8 4 20zM15 6l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Sketch</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="brand">
+          <span class="brand-name">Nightwriter</span>
+          <span class="brand-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+
+        <nav class="top-right" aria-label="Desk actions">
+          <button type="button" class="account-chip" id="accountBtn" data-status="signed-out" title="Sign in with Google to sync your documents">
+            <span class="account-avatar" id="accountAvatar" aria-hidden="true">
+              <svg class="g-mark" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.7 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.1 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.7-.2-3.4-.5-5H24v9.5h12.4c-.5 2.9-2.1 5.3-4.6 6.9l7.5 5.8c4.4-4.1 6.8-10.1 6.8-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-7.9-6.2C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.7l-7.5-5.8c-2.1 1.4-4.8 2.3-8 2.3-6.3 0-11.6-3.6-13.5-8.7l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>
+            </span>
+            <span class="account-label" id="accountLabel">Sign in to sync</span>
+            <i class="sync-dot" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="tb-round" id="soundBtn" aria-pressed="true" title="Sound on — effects and ambience" aria-label="Sound effects and ambience">
+            <svg class="tb-icon icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 3.7V5.8L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4.3 4.3 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg class="tb-icon icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 3.7V5.8L7.5 9.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span id="soundLabel" class="sr-only">Sound on</span>
+          </button>
+          <button type="button" class="tb-round" id="printBtn" title="Print your page" aria-label="Print your page">
+            <svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.8h10V8M7 17H4.5V9.5h15V17H17M7 14h10v6.2H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="tb-export" id="pdfBtn" title="Export your typed document as a PDF">
+            <svg class="tb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0l-4-4m4 4l4-4M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="pdfLabel">Export PDF</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- Desk dock -->
+      <div class="desk-dock left">
+        <button type="button" class="dock-btn" id="newDocBtn" title="Start a new document">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h8l4 4v12.4H6zM14 3.8v4h4M12 11v5M9.5 13.5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="newDocLabel">Start new document</span>
+        </button>
+        <button type="button" class="dock-btn primary" id="completeDocBtn" title="File this page as complete and start the next blank page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8.5 12.2l2.4 2.4 4.8-5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="completeDocLabel">Complete page</span>
+        </button>
+      </div>
+      <div class="desk-dock right">
+        <button type="button" class="dock-btn" id="archiveBtn" title="Open the document archive">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16v12H4zM3 4.5h18v3H3zM9.5 11.5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Archive</span>
+          <b id="archiveCount">(0)</b>
+        </button>
+      </div>
+    </div><!-- /world -->
+  </div><!-- /viewport -->
+
+  <!-- Field Notes modal -->
+  <div class="modal-backdrop" id="notesModal" hidden>
+    <section class="note-card" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+      <button type="button" class="note-close" id="notesClose" aria-label="Close Field Notes">×</button>
+      <p class="note-kicker">FROM THE JOURNAL</p>
+      <h2 id="notesTitle">Field Notes</h2>
+      <p class="note-sub">Catch an idea here. Send it to the page when it is ready.</p>
+      <textarea id="notesText" placeholder="An idea worth keeping…" spellcheck="true" aria-label="Field Notes scratchpad"></textarea>
+      <div class="note-actions">
+        <span class="note-saved" id="notesSaved">Saved on this device</span>
+        <button type="button" class="btn ghost" id="notesCancel">Close</button>
+        <button type="button" class="btn solid" id="notesInsert">Type it in <span aria-hidden="true">↵</span></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Archive modal -->
+  <div class="modal-backdrop" id="archiveModal" hidden>
+    <section class="archive-card" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
+      <button type="button" class="note-close" id="archiveClose" aria-label="Close Archive">×</button>
+      <p class="note-kicker">DEPARTMENT OF RECORDS · ROOM 14</p>
+      <div class="archive-head">
+        <h2 id="archiveTitle">Archive</h2>
+        <span class="archive-total" id="archiveTotal">0 files</span>
+      </div>
+      <p class="note-sub" id="archiveSyncNote">Saved on this device. Sign in with Google to sync.</p>
+      <div class="archive-tools">
+        <button type="button" class="btn solid" id="archiveNewBtn">New document</button>
+        <button type="button" class="btn ghost" id="archiveTxtBtn">Download .txt</button>
+      </div>
+      <div class="archive-list" id="archiveList" role="list" aria-label="Archived documents"></div>
+    </section>
+  </div>
+
+  <!-- Google account modal -->
+  <div class="modal-backdrop" id="accountModal" hidden>
+    <section class="account-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button type="button" class="note-close" id="accountClose" aria-label="Close Google sign-in">×</button>
+      <p class="note-kicker">GOOGLE SIGN-IN · FREE</p>
+      <h2 id="accountTitle">Your writing, synced</h2>
+
+      <div id="accountSignedOut">
+        <p class="note-sub">Sign in with Google to keep every typed document and sketch in your own Google account. Your files stay private to you.</p>
+        <button type="button" class="google-btn" id="googleBtn">
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.7 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.1 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.7-.2-3.4-.5-5H24v9.5h12.4c-.5 2.9-2.1 5.3-4.6 6.9l7.5 5.8c4.4-4.1 6.8-10.1 6.8-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-7.9-6.2C1 16.3 0 20 0 24s1 7.7 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.7l-7.5-5.8c-2.1 1.4-4.8 2.3-8 2.3-6.3 0-11.6-3.6-13.5-8.7l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg></span>
+          <span id="googleBtnLabel">Continue with Google</span>
+        </button>
+        <div class="account-setup" id="accountSetup" hidden>
+          <strong>One-time setup (free):</strong> paste your Google OAuth Client ID into <code>config.js</code>.
+          <ol>
+            <li>Open Google Cloud Console → APIs &amp; Services → Credentials.</li>
+            <li>Enable <em>Google Drive API</em>, then create an <em>OAuth client ID</em> of type <em>Web application</em>.</li>
+            <li>Add this site's address as an <em>Authorized JavaScript origin</em>.</li>
+            <li>Copy the Client ID into <code>config.js</code>, then reload this page.</li>
+          </ol>
+          <p class="account-setup-note">No billing account or paid plan is needed.</p>
+        </div>
+        <p class="account-privacy">Nightwriter asks only for your name, email, and a private app folder in your own Google Drive. Without sign-in, documents stay in this browser.</p>
+        <div class="account-actions">
+          <button type="button" class="btn ghost" id="accountGuestBtn">Continue on this device</button>
+        </div>
+      </div>
+
+      <div id="accountSignedIn" hidden>
+        <div class="account-row">
+          <span class="account-pic" id="accountAvatarBig"></span>
+          <div class="account-who">
+            <div class="account-name" id="accountName"></div>
+            <div class="account-email" id="accountEmail"></div>
+          </div>
+        </div>
+        <p class="account-state" id="accountState" data-status="synced"><i class="sync-dot" aria-hidden="true"></i><span id="accountStatusText">Synced</span></p>
+        <p class="note-sub">Your documents are saved to a private app folder in your own Google Drive. They follow your Google account to every browser where you sign in.</p>
+        <div class="account-actions">
+          <button type="button" class="btn solid" id="accountSyncBtn">Sync now</button>
+          <button type="button" class="btn ghost" id="accountSignOutBtn">Sign out</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+
+  <script src="config.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>

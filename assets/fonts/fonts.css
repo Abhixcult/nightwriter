@@ -1,0 +1,7 @@
+@font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 400; font-display: swap; src: url("./CourierPrime-normal-400.woff2") format('woff2'); }
+@font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 700; font-display: swap; src: url("./CourierPrime-normal-700.woff2") format('woff2'); }
+@font-face { font-family: 'Courier Prime'; font-style: italic; font-weight: 400; font-display: swap; src: url("./CourierPrime-italic-400.woff2") format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap; src: url("./Manrope-normal-400.woff2") format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 500 800; font-display: swap; src: url("./PlayfairDisplay-normal-500.woff2") format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 500 600; font-display: swap; src: url("./PlayfairDisplay-italic-500.woff2") format('woff2'); }
+@font-face { font-family: 'Special Elite'; font-style: normal; font-weight: 400; font-display: swap; src: url("./SpecialElite-normal-400.woff2") format('woff2'); }
