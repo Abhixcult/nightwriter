@@ -1,0 +1,58 @@
+/* Remove page stock, page counts and the desk calendar */
+#paperStock, #paperStockNote, #calendar, #archiveCount { display: none !important; }
+
+/* Antique parchment page */
+.paper, .print-sheet {
+  --parchment:
+    radial-gradient(ellipse at 12% 18%, rgba(120, 72, 28, .22), transparent 30%),
+    radial-gradient(ellipse at 88% 78%, rgba(110, 62, 22, .26), transparent 34%),
+    radial-gradient(ellipse at 70% 12%, rgba(140, 90, 40, .14), transparent 22%),
+    repeating-linear-gradient(0deg, rgba(90, 55, 20, .045) 0 1px, transparent 1px 4px),
+    linear-gradient(160deg, #e3cb9c, #d6b67f 55%, #c49d64);
+}
+.paper {
+  background: var(--parchment);
+  box-shadow: inset 0 0 46px rgba(100, 55, 15, .5), inset 0 0 0 9px rgba(122, 80, 36, .12), inset 0 0 0 10px rgba(90, 52, 20, .45), 0 18px 32px rgba(0, 0, 0, .45);
+}
+#paperText { color: #2e1c0d; caret-color: #2e1c0d; }
+
+/* Small brass carriage light on a thin rail, lighting only the live word */
+.paper-beam {
+  width: var(--bw, 56px);
+  height: 46px;
+  background: linear-gradient(0deg, rgba(255, 244, 205, .95), rgba(255, 232, 170, .45) 55%, rgba(255, 225, 160, 0));
+  clip-path: polygon(42% 100%, 58% 100%, 100% 0, 0 0);
+  filter: blur(1.5px);
+}
+.guide-line { height: 1.5px; background: rgba(58, 34, 14, .75); box-shadow: none; }
+.guide-spot {
+  width: 24px;
+  height: 9px;
+  margin: -5px 0 0 -12px;
+  background: linear-gradient(180deg, #f6dc9c, #b98a42 55%, #6e4a1c);
+  border: 1px solid #5a3a14;
+  box-shadow: 0 0 6px 2px rgba(255, 226, 160, .75);
+}
+.guide-spot::before { display: none; }
+
+/* Editable headings */
+[data-edit] { pointer-events: auto; user-select: text; cursor: text; outline: none; }
+[data-edit]:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
+[data-edit]:focus { background: rgba(255, 236, 190, .28); border-radius: 3px; }
+
+/* Printout and Save as PDF match the typed page */
+@media print {
+  @page { margin: 0; }
+  .print-sheet, .print-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-sheet {
+    min-height: 100vh;
+    padding: 18mm;
+    color: #2e1c0d;
+    background: var(--parchment);
+    box-shadow: inset 0 0 60px rgba(100, 55, 15, .5);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .print-head { color: #2e1c0d; border-bottom: 3px double #5a3414; }
+  .print-sketch { border-color: #7a5024; }
+}

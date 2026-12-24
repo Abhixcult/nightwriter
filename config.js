@@ -1,19 +1,22 @@
 /*
- * Nightwriter — free Google Sign-In setup.
- *
- * Paste your Google OAuth "Web application" Client ID below to turn on
- * Google Sign-In and per-user sync (documents are saved to a private app
- * folder in the user's own Google Drive).
- *
- * Setup is free:
- *   1. console.cloud.google.com → APIs & Services → Credentials
- *   2. Enable "Google Drive API".
- *   3. Create an OAuth client ID → Web application.
- *   4. Add your site address to "Authorized JavaScript origins".
- *   5. Paste the Client ID here and reload the page.
- *
- * Leave it empty to keep the desk local-only (no sign-in).
+ * Nightwriter settings.
+ * Paste a Google OAuth "Web application" Client ID below to turn on Google
+ * Sign-In and Drive sync. Enable the Google Drive API and add this site as an
+ * authorized JavaScript origin first. Leave empty to stay local-only.
  */
 window.NIGHTWRITER_CONFIG = {
   googleClientId: ''
 };
+
+/* Load the upgrade layer (styles now, script after app.js has run). */
+(function () {
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = 'upgrade.css?v=1';
+  document.head.appendChild(css);
+  document.addEventListener('DOMContentLoaded', function () {
+    var js = document.createElement('script');
+    js.src = 'upgrade.js?v=1';
+    document.body.appendChild(js);
+  });
+})();
