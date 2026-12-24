@@ -1,0 +1,22 @@
+name: Add README assets
+on: push
+permissions:
+  contents: write
+jobs:
+  add-readme-assets:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add README and snapshots
+        run: |
+          set -e
+          curl -fsSL -o /tmp/nw-readme.tar.gz "https://tmpfiles.org/dl/1798139728.4842b8dff12c6051/wCATPLc8Ep9N/nw-readme.tar.gz"
+          tar -xzf /tmp/nw-readme.tar.gz -C .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/screenshots
+          git commit -m "Rewrite README with real snapshots and usage guide" || true
+          git push
