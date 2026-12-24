@@ -12,11 +12,11 @@ window.NIGHTWRITER_CONFIG = {
 (function () {
   var css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = 'upgrade.css?v=1';
+  css.href = 'upgrade%20(2).css';
   document.head.appendChild(css);
   document.addEventListener('DOMContentLoaded', function () {
     var js = document.createElement('script');
-    js.src = 'upgrade.js?v=1';
+    js.src = 'upgrade%20(2).js';
     document.body.appendChild(js);
   });
 })();
