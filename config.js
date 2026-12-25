@@ -12,11 +12,11 @@ window.NIGHTWRITER_CONFIG = {
 (function () {
   var css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = 'desk9.css';
+  css.href = 'desk14.css';
   document.head.appendChild(css);
   document.addEventListener('DOMContentLoaded', function () {
     var js = document.createElement('script');
-    js.src = 'desk9.js';
+    js.src = 'desk14.js';
     document.body.appendChild(js);
   });
 })();
