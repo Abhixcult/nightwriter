@@ -278,3 +278,8 @@ html, body { overflow: hidden; margin: 0; }
 #pot11 { width: 150px; left: 50px; top: 495px; } #pot11 img { display: block; width: 100%; filter: drop-shadow(8px 10px 8px rgba(0,0,0,.6)); transition: transform .25s; }
 #pot11:hover img { transform: perspective(500px) rotateY(-12deg) translateY(-5px); }
 #pot11 { width: 122px; left: 62px; top: 527px; }
+.scene { background: url("8b839039-daab-427e-978b-7f727ee83d6b.jpg") 0 0 / 1440px 900px !important; }
+.spr12, .bar12 { background-image: url("aa7c4ad5-23e5-4c3f-94c4-aceb7c653dae.jpg"); }
+#lamp12 .spr12 { background-image: url("79c2c25b-1e03-447a-ad59-8dd89a596248.webp"); }
+#type12 .spr12 { background-image: url("80be73b3-02c9-40d6-966a-1c5fb3624735.webp"); }
+#pot11 img { content: url("ba18f77a-123c-41b1-846f-e6c51e6a1454.webp"); }
