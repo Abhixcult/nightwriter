@@ -277,3 +277,4 @@ html, body { overflow: hidden; margin: 0; }
 #cord14 { position: absolute; left: 0; top: 500px; pointer-events: none; }
 #pot11 { width: 150px; left: 50px; top: 495px; } #pot11 img { display: block; width: 100%; filter: drop-shadow(8px 10px 8px rgba(0,0,0,.6)); transition: transform .25s; }
 #pot11:hover img { transform: perspective(500px) rotateY(-12deg) translateY(-5px); }
+#pot11 { width: 122px; left: 62px; top: 527px; }
