@@ -16,7 +16,7 @@ window.NIGHTWRITER_CONFIG = {
   document.head.appendChild(css);
   document.addEventListener('DOMContentLoaded', function () {
     var js = document.createElement('script');
-    js.src = 'desk18.js';
+    js.src = 'desk20.js';
     document.body.appendChild(js);
   });
 })();
